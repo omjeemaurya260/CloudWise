@@ -1,0 +1,5 @@
+import { ArrowDown } from "lucide-react";
+export default function ArchitecturePage(){
+ const layers=["User","Next.js Frontend","Workload Analyzer","Recommendation Engine","Cost Calculation Engine","Auto-Scaling Simulator","REST API","Neon/Supabase PostgreSQL"];
+ return <><div className="section-head"><div><h2>Application architecture</h2><p>Server-rendered UI with serverless APIs and PostgreSQL persistence.</p></div></div><div className="card" style={{maxWidth:"700px",margin:"auto"}}>{layers.map((v,i)=><div key={v}><div style={{border:"1px solid var(--line)",borderRadius:"10px",padding:"14px",textAlign:"center",fontWeight:750,background:i%2?"var(--primary-soft)":"var(--panel)"}}>{v}<small style={{display:"block",color:"var(--muted)",marginTop:"4px"}}>{i===0?"Browser":i===1?"PaaS / Vercel Hobby":i===7?"PostgreSQL / Free tier":"Serverless application layer"}</small></div>{i<layers.length-1&&<div style={{height:"28px",display:"grid",placeItems:"center",color:"var(--muted)"}}><ArrowDown size={16}/></div>}</div>)}</div></>;
+}
