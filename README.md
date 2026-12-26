@@ -16,7 +16,7 @@
 
 - **Live Application:** [Add deployed frontend URL]
 - **Health Endpoint:** [Add deployed backend /health URL]
-- **GitHub Repository:** [Add public repository URL]
+- **GitHub Repository:** [https://github.com/omjeemaurya260/CloudWise]
 
 # CloudWise - Smart Cloud Service Model & Cost Advisor
 
@@ -67,7 +67,7 @@ cp .env.example .env
 npm run db:push
 npm run dev
 ```
-Set `DATABASE_URL` to a Neon or Supabase PostgreSQL connection string.
+Set `DATABASE_URL` to a Neon or Supabase PostgreSQL connection string in `.env` locally and in the Vercel project's Environment Variables. `npm install` generates the Prisma Client under `src/generated/prisma`; the PostgreSQL scenarios API requires this database connection.
 
 Endpoints:
 - `GET /api/health`

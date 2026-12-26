@@ -1,14 +1,16 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 declare global {
   var cloudwisePrisma: PrismaClient | undefined;
 }
 
-export const prisma =
-  process.env.DATABASE_URL
-    ? global.cloudwisePrisma ?? new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) })
-    : null;
+const databaseUrl = process.env.DATABASE_URL;
+const prismaClient = databaseUrl
+  ? new PrismaClient({ adapter: new PrismaPg({ connectionString: databaseUrl }) })
+  : null;
+
+export const prisma = global.cloudwisePrisma ?? prismaClient;
 
 if (process.env.NODE_ENV !== "production" && prisma) {
   global.cloudwisePrisma = prisma;
